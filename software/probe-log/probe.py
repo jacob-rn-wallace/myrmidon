@@ -4,7 +4,7 @@
     python3 probe.py          this computer only
     python3 probe.py --lan    also reachable from a phone on the same network
 """
-import argparse, json, os, re, secrets, socket
+import argparse, json, os, re, secrets, shutil, socket, subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -101,6 +101,15 @@ def make_handler(results_path, photo_dir, token):
     return Handler
 
 
+def print_qr(url):
+    """Draw the link as a QR code in the terminal, using qrencode (libqrencode) if it is installed."""
+    if not shutil.which('qrencode'):
+        print('no QR code: install qrencode (brew install qrencode, or apt install qrencode)', flush=True)
+        return
+    # The link goes in on stdin so the token does not show in the process list.
+    subprocess.run(['qrencode', '-t', 'ANSIUTF8', '-m', '2'], input=url.encode(), check=False)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lan', action='store_true', help='listen on the local network (token protected)')
@@ -117,7 +126,10 @@ def main():
             host = s.getsockname()[0]
     server = ThreadingHTTPServer(('0.0.0.0' if a.lan else '127.0.0.1', a.port),
                                  make_handler(a.results, a.photos, token))
-    print(f'open http://{host}:{a.port}/' + (f'?k={token}' if token else ''), flush=True)
+    url = f'http://{host}:{a.port}/' + (f'?k={token}' if token else '')
+    if a.lan:                                          # a localhost link is no use to a phone
+        print_qr(url)
+    print(f'open {url}', flush=True)
     print(f'results: {os.path.normpath(a.results)}\nphotos:  {os.path.normpath(a.photos)}', flush=True)
     try:
         server.serve_forever()

@@ -7,6 +7,9 @@ python3 probe.py          # on this computer: http://localhost:8770/
 python3 probe.py --lan    # also from a phone on the same network, using the printed link
 ```
 
+With `--lan` the link is also drawn as a QR code to scan with the phone's camera. This needs
+[qrencode](https://fukuchi.org/works/qrencode/) (`brew install qrencode`); without it only the link is printed.
+
 Results go to `hardware/pinouts/power-trace.json`. Connector photos go to `../myrmidon-private/data/probe-photos/`,
 so nothing is published until the photos have been checked. `--lan` uses unencrypted HTTP with a token in the link;
 use it only on a network you trust.
