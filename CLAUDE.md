@@ -57,23 +57,23 @@ directions are in scope.
 
 ---
 
-## Key external reference
+## Key external references
 
-A hobbyist (@Alpha10six on Twitter) has independently refurbished several
-PackBot models and provided the disassembly guidance that got this project
-started. His work is the only known public hands-on documentation of this
-platform. Reach out to him before duplicating effort or making assumptions
-about undocumented systems — he may have already solved problems this project
-will encounter.
+Two bodies of public hands-on work are known:
+
+- [Emily Astranova](https://emilyastranova.dev/posts/owning-the-packbot/) and Patrick Kiley (2026) — teardown, software stack, network protocols and control of a PackBot 510; also presented as [Black Hat USA 2026 slides](https://i.blackhat.com/BH-USA-26/Presentations/BHUS26-Kiley-Render_Safe-Slides.pdf). The article describes itself as work in progress; verify against hardware.
+- [@Alpha10six on Twitter](https://twitter.com/Alpha10six) — refurbishment and disassembly of several PackBot models. Their work provided the disassembly guidance that started this project.
+
+Check both before duplicating effort or making assumptions about undocumented systems.
 
 ---
 
 ## Information environment
 
-There is almost no publicly available technical information about the
-PackBot 510. This is expected given its intended user base. Assume that
-anything not documented in this repository is unknown until measured or
-traced directly. Do not fill gaps with plausible-sounding inferences.
+Official technical information about the PackBot 510 is not publicly available.
+The third-party work above covers parts of the system and has not been checked
+against this unit. Treat anything not measured or traced here as unverified. Do
+not fill gaps with plausible-sounding inferences.
 
 ---
 

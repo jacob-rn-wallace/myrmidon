@@ -86,9 +86,12 @@ Please open an issue or discussion before proposing major architectural changes 
 
 ## Prior Art and Related Work
 
-The only known public hands-on documentation of the PackBot 510 comes from @Alpha10six on Twitter, who has independently refurbished several PackBot models. His work provided the disassembly guidance that started this project. Reach out to him before duplicating effort or making assumptions about undocumented systems.
+Two bodies of public hands-on work are known:
 
-- [@Alpha10six on Twitter](https://twitter.com/Alpha10six) — hands-on refurbishment and disassembly documentation for multiple PackBot models
+- [Emily Astranova](https://emilyastranova.dev/posts/owning-the-packbot/) and Patrick Kiley (2026) — teardown, software stack, network protocols and control of a PackBot 510; also presented as [Black Hat USA 2026 slides](https://i.blackhat.com/BH-USA-26/Presentations/BHUS26-Kiley-Render_Safe-Slides.pdf). The article describes itself as work in progress; verify against hardware.
+- [@Alpha10six on Twitter](https://twitter.com/Alpha10six) — refurbishment and disassembly of several PackBot models. His work provided the disassembly guidance that started this project.
+
+Check both before duplicating effort or making assumptions about undocumented systems.
 
 ---
 
