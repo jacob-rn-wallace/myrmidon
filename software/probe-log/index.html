@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probe log</title>
+<style>
+ body{font:16px system-ui,sans-serif;margin:0 auto;max-width:720px;padding:12px;background:#14171a;color:#e8eaed}
+ button,input,select{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #555;background:#23282d;color:inherit}
+ .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+ #now{font-size:26px;margin:8px 0} .red{color:#ff6b6b} .blk{color:#9fb4c7}
+ .answers button{flex:1;font-size:20px;padding:18px}
+ .photo{position:relative;touch-action:manipulation} .photo img{width:100%;display:block}
+ .pin{position:absolute;transform:translate(-50%,-50%);min-width:20px;height:20px;border-radius:10px;font-size:12px;
+      line-height:20px;text-align:center;background:#fff;color:#000;opacity:.85}
+ .pin.cur{background:#ffd400;outline:4px solid #ffd400;opacity:1}
+ table{border-collapse:collapse;width:100%} td{border-bottom:1px solid #333;padding:4px}
+</style></head><body>
+<p><b>Unpowered only:</b> no batteries, no supply, nothing plugged in.</p>
+<div id="now"></div>
+<div class="row answers">
+ <button data-v="beep">Beep</button><button data-v="open">No beep</button><button data-v="skip">Skip</button>
+</div>
+<div class="row"><input id="ohms" placeholder="resistance or diode reading" size="24"><button id="saveOhms">Save reading</button>
+ <button id="undo">Undo last</button></div>
+<div id="photo"></div>
+<h3>Connectors</h3>
+<p>Add a connector, choose its photo, then tap each pin on the photo in order. Without a photo, type pin names.</p>
+<div class="row"><select id="conn"></select><button id="addConn">New connector</button></div>
+<div class="row"><input type="file" id="file" accept="image/*"><button id="addPin">Add pin by name</button>
+ <button id="delPin">Remove last pin</button><label><input type="checkbox" id="place"> Tap photo to add pins</label></div>
+<h3>Found</h3><table id="found"></table>
+<p><button id="csv">Download all results (CSV)</button></p>
+<script src="plan.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const q = location.search;
+let S = { rev: 0, connectors: [], results: {} }, sel = 0, history = [];
+
+async function load() { S = await (await fetch('/state' + q)).json(); render(); }
+async function save() {
+  const r = await fetch('/state' + q, { method: 'PUT', body: JSON.stringify(S) });
+  const j = await r.json();
+  if (r.status === 409) { S = j; alert('Another device saved first. Reloaded; repeat your last tap.'); }
+  else if (r.ok) S.rev = j.rev;
+  else alert('Not saved: ' + j.error);
+  render();
+}
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+function record(value) {
+  const t = Plan.next(S); if (!t) return;
+  const k = Plan.key(t.a, t.b);
+  S.results[k] = { a: t.a, b: t.b, value, at: new Date().toISOString() };
+  history.push(k); $('ohms').value = ''; save();
+}
+function render() {
+  const t = Plan.next(S), all = Plan.plan(S), done = all.filter(x => S.results[Plan.key(x.a, x.b)]).length;
+  const now = $('now'); now.textContent = '';
+  if (t) now.append(el('span', 'Red: ' + t.a, 'red'), el('br'), el('span', 'Black: ' + t.b, 'blk'));
+  else now.append('Nothing left to test.');
+  const small = el('div', done + ' of ' + all.length + ' done'); small.style.fontSize = '14px'; now.append(small);
+
+  if (t && t.conn && !$('place').checked) sel = S.connectors.findIndex(c => c.name === t.conn);
+  $('conn').replaceChildren(...S.connectors.map((c, i) => new Option(c.name + ' (' + c.pins.length + ' pins)', i)));
+  $('conn').value = sel;
+
+  const box = $('photo'); box.textContent = '';
+  const c = S.connectors[sel];
+  if (c && c.photo) {
+    const wrap = el('div', null, 'photo'), img = el('img');
+    img.src = '/photo/' + encodeURIComponent(c.photo) + q;
+    img.onclick = e => {
+      if (!$('place').checked) return;
+      const r = img.getBoundingClientRect();
+      addPin(String(c.pins.length + 1), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    };
+    wrap.append(img);
+    for (const p of c.pins) if (p.x != null) {
+      const d = el('div', p.label, 'pin' + (t && t.conn === c.name && t.pin === p.label ? ' cur' : ''));
+      d.style.left = p.x * 100 + '%'; d.style.top = p.y * 100 + '%'; d.style.pointerEvents = 'none';
+      wrap.append(d);
+    }
+    box.append(wrap);
+  }
+  $('found').replaceChildren(...Object.values(S.results).filter(r => r.value !== 'open' && r.value !== 'skip').map(r => {
+    const tr = el('tr'); tr.append(el('td', r.a), el('td', r.b), el('td', r.value)); return tr;
+  }));
+}
+function addPin(label, x, y) {
+  const c = S.connectors[sel];
+  if (c.pins.some(p => p.label === label)) return alert('That pin name is already used.');
+  c.pins.push({ label, x, y }); save();
+}
+
+document.querySelectorAll('.answers button').forEach(b => b.onclick = () => record(b.dataset.v));
+$('saveOhms').onclick = () => { const v = $('ohms').value.trim(); if (v) record(v); };
+$('undo').onclick = () => { const k = history.pop(); if (k) { delete S.results[k]; save(); } };
+$('conn').onchange = e => { sel = +e.target.value; $('place').checked = true; render(); };
+$('place').onchange = render;
+$('addConn').onclick = () => {
+  const name = (prompt('Connector name, for example left-front') || '').trim();
+  if (!name) return;
+  if (S.connectors.some(c => c.name === name)) return alert('That name is already used.');
+  S.connectors.push({ name, pins: [] }); sel = S.connectors.length - 1; $('place').checked = true; save();
+};
+$('addPin').onclick = () => { if (!S.connectors[sel]) return; const l = (prompt('Pin name') || '').trim(); if (l) addPin(l); };
+$('delPin').onclick = () => {
+  const c = S.connectors[sel]; if (!c || !c.pins.length) return;
+  const id = Plan.pinId(c, c.pins[c.pins.length - 1]);
+  if (Object.values(S.results).some(r => r.b === id) && !confirm('Remove ' + id + ' and its results?')) return;
+  for (const k in S.results) if (S.results[k].b === id) delete S.results[k];
+  c.pins.pop(); save();
+};
+$('file').onchange = async e => {
+  const f = e.target.files[0], c = S.connectors[sel];
+  if (!f || !c) return alert('Add a connector first.');
+  const r = await fetch('/photo/' + encodeURIComponent(f.name) + q, { method: 'POST', body: f });
+  if (!r.ok) return alert('Photo not saved.');
+  c.photo = (await r.json()).name; $('place').checked = true; e.target.value = ''; save();
+};
+$('csv').onclick = () => {
+  const cell = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const text = ['red,black,result,time', ...Object.values(S.results).map(r => [r.a, r.b, r.value, r.at].map(cell).join(','))].join('\n');
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = 'power-trace.csv'; a.click();
+};
+load();
+</script></body></html>

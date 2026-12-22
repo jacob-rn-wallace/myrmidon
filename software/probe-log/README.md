@@ -1,0 +1,14 @@
+# probe-log
+
+Records continuity tests on the unpowered robot. It names the two points to touch next; you tap the result.
+
+```
+python3 probe.py          # on this computer: http://localhost:8770/
+python3 probe.py --lan    # also from a phone on the same network, using the printed link
+```
+
+Results go to `hardware/pinouts/power-trace.json`. Connector photos go to `../myrmidon-private/data/probe-photos/`,
+so nothing is published until the photos have been checked. `--lan` uses unencrypted HTTP with a token in the link;
+use it only on a network you trust.
+
+`node test_plan.js` checks the test order.
