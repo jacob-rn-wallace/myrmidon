@@ -46,7 +46,7 @@ myrmidon/
 ├── hardware/                # Schematics, PCB documentation, BOM
 ├── software/                # Firmware, drivers, host tools
 ├── parts/                   # Replacement parts sourcing, 3D models, fabrication guides
-└── references/              # Datasheets, photographs, preserved community findings
+└── references/              # Citations, links, notes on community findings
 ```
 
 ---
