@@ -2,6 +2,13 @@
 
 Read from photographs of an earlier disassembly of our unit. Nothing here has been measured or traced.
 
+## Model
+
+The maker's plate reads `Model: PackBot EOD`, with no "510". iRobot
+[announced the 510 with EOD kit](https://investor.irobot.com/news-releases/news-release-details/irobot-introduces-next-generation-explosive-ordnance-disposal)
+in 2007 as a second-generation robot, and our board date code is from 2006. So our unit is probably a
+first-generation (500 series) PackBot EOD, not a 510. This is an inference.
+
 ## Markings
 
 | Item | What is printed or seen |
