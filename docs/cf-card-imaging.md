@@ -1,6 +1,6 @@
 # Imaging the CompactFlash card
 
-The PackBot 510's computer reportedly stores its operating system and software on a CompactFlash card (see the
+The PackBot's computer reportedly stores its operating system and software on a CompactFlash card (see the
 prior art in the README, which describes a 512 MB card; the card in our unit is 256 MB). Take a full image of it
 before the robot is ever powered. Not yet done on our unit.
 

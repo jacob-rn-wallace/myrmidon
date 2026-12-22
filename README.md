@@ -1,20 +1,24 @@
 # Myrmidon
 
-**Myrmidon** is an open source preservation, restoration, and reverse engineering project for the **iRobot PackBot 510** — a military-grade unmanned ground vehicle whose documentation, parts, and support infrastructure are not publicly available.
+**Myrmidon** is an open source preservation, restoration, and reverse engineering project for the **iRobot PackBot** — a military-grade unmanned ground vehicle whose documentation, parts, and support infrastructure are not publicly available.
 
-The PackBot 510 is no longer manufactured. Original iRobot support documentation, repair parts, and accessories are not publicly available, and the platform relies on military-spec consumables — including the BB-2590 battery — that have no civilian equivalent. Myrmidon exists to change that.
+The early PackBot is no longer manufactured. Original iRobot support documentation, repair parts, and accessories are not publicly available, and the platform relies on military-spec consumables — including the BB-2590 battery — that have no civilian equivalent. Myrmidon exists to change that.
 
 This README intentionally avoids implementation specifics. Hardware findings, firmware reverse engineering, and parts documentation are recorded in their respective directories.
+
+**Which model:** our unit's plate reads `PackBot EOD`. It is probably a first-generation (500 series) robot rather
+than the later PackBot 510. The two appear to be largely the same platform, but that is not confirmed, so material
+about the 510 is used here and checked against our hardware. See `docs/board-observations.md`.
 
 ---
 
 ## Project Vision
 
-The goal of Myrmidon is to make the PackBot 510 **indefinitely serviceable** — not merely repairable with donor parts from other failing units, but supported by a complete, open library of documented internals, reproducible components, and understood protocols and interfaces.
+The goal of Myrmidon is to make the PackBot **indefinitely serviceable** — not merely repairable with donor parts from other failing units, but supported by a complete, open library of documented internals, reproducible components, and understood protocols and interfaces.
 
 This means:
 
-- Full electrical documentation of the PackBot 510 chassis, drive system, and power interface
+- Full electrical documentation of the PackBot chassis, drive system, and power interface
 - A replica or civilian-compatible replacement for the BB-2590 military battery
 - Reverse-engineered firmware and communication protocols
 - Open, reproducible replacement parts fabricable with hobbyist tools
@@ -55,7 +59,7 @@ myrmidon/
 
 The project is in its earliest stage. One physical specimen is in hand:
 
-- **PackBot 510 chassis** — bare chassis, no payloads, no accessories, no tracks (wheels only); primary subject
+- **PackBot EOD chassis** — bare chassis, no payloads, no accessories, no tracks (wheels only); primary subject
 
 Work completed to date:
 
@@ -78,7 +82,7 @@ The project currently needs people with experience in:
 - Power electronics and battery design
 - Hardware and firmware reverse engineering
 
-If you own a PackBot 510 and are willing to contribute photographs, measurements, or disassembly notes, that is equally valuable.
+If you own a PackBot (500 series or 510) and are willing to contribute photographs, measurements, or disassembly notes, that is equally valuable.
 
 Please open an issue or discussion before proposing major architectural changes so that design intent can be preserved.
 

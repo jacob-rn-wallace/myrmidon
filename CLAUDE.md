@@ -1,10 +1,14 @@
 # CLAUDE.md — Myrmidon
 
 Myrmidon is an open source preservation, restoration, and reverse engineering
-project for the iRobot PackBot 510 unmanned ground vehicle. The goal is to
+project for the iRobot PackBot unmanned ground vehicle. The goal is to
 fully document the platform so that hobbyists can repair, modify, and build
 new parts for existing units — and ultimately to make the robot operable
 without dependence on original iRobot hardware or military-spec consumables.
+
+**Which model:** our unit's plate reads `PackBot EOD`. It is probably a first-generation (500 series) robot rather
+than the later PackBot 510. The two appear to be largely the same platform, but that is not confirmed, so material
+about the 510 is used here and checked against our hardware. See `docs/board-observations.md`.
 
 ---
 
@@ -16,7 +20,7 @@ at a hands-on level. No electrical, firmware, or protocol work has been done
 yet.
 
 **What exists:**
-- One bare PackBot 510 chassis (no payloads, no accessories, no tracks —
+- One bare PackBot EOD chassis (no payloads, no accessories, no tracks —
   wheels only)
 - Removable antennae
 - One dissected BB-2590 military battery, disassembled to understand internal
@@ -70,7 +74,7 @@ Check both before duplicating effort or making assumptions about undocumented sy
 
 ## Information environment
 
-Official technical information about the PackBot 510 is not publicly available.
+Official technical information about the PackBot is not publicly available.
 The third-party work above covers parts of the system and has not been checked
 against this unit. Treat anything not measured or traced here as unverified. Do
 not fill gaps with plausible-sounding inferences.
@@ -81,7 +85,7 @@ not fill gaps with plausible-sounding inferences.
 
 **Open question — not yet resolved.**
 
-The PackBot 510 is a former controlled military item. Reverse engineering a
+The PackBot is a former controlled military item. Reverse engineering a
 unit you own is generally understood to be legal, but publishing detailed
 technical findings — particularly around communications interfaces, protocols,
 or cryptographic systems — may implicate ITAR or EAR depending on specifics.

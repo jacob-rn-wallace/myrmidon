@@ -27,7 +27,7 @@ maintainer.
 ## What the project needs right now
 
 The most urgent contributions are physical characterization of the PackBot
-510 itself. If you have a unit and are willing to examine it:
+itself (500 series or 510). If you have a unit and are willing to examine it:
 
 - Internal photography (high resolution, all angles and subassemblies)
 - Electrical measurements (connector pinouts, supply voltages, signal identification)
