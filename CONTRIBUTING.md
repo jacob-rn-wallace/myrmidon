@@ -75,13 +75,21 @@ docs/                    — teardown notes, project documentation
 hardware/photos/         — high resolution PCB and component photography
 hardware/schematics/     — traced schematics
 hardware/bom/            — component identification and sourcing
-hardware/datasheets/     — component datasheets and specifications
+hardware/datasheets/     — links to component datasheets, notes on specifications
 software/                — firmware, drivers, host tools
 parts/sourcing/          — replacement parts sourcing research
 parts/cad/               — CAD models and print-ready files
 parts/drawings/          — dimensioned drawings and measurement records
-references/              — datasheets, preserved community findings
+references/              — citations, links, notes on community findings
 ```
+
+---
+
+## Third-party material
+
+Do not commit datasheets, papers, manuals, saved web pages, or other people's
+photographs and posts unless their licence clearly allows redistribution. Link to
+or cite them instead, and record the facts taken from them in your own words.
 
 ---
 
