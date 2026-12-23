@@ -1,6 +1,10 @@
 # First power: the power board on its own
 
-Not yet done. The aim is only to see whether the board draws a sensible current and which supply rails appear.
+**Do not trust the edge socket holes.** The `VMAIN` and `GND` labels on the back mark solder points, not socket holes.
+On the first try (2026-12-23) the hole under the last `GND` label was `+12V`: the supply sat at 2.6 V in its 0.25 A
+limit for a few seconds. Beep every lead to `J29` (`+` is `VMAIN`, `-` is `GND`) before power.
+
+Not yet done successfully. The aim is only to see whether the board draws a sensible current and which supply rails appear.
 No CPU board, no motors, nothing else connected.
 
 ## Before the supply goes on
