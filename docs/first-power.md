@@ -4,7 +4,11 @@
 On the first try (2026-12-23) the hole under the last `GND` label was `+12V`: the supply sat at 2.6 V in its 0.25 A
 limit for a few seconds. Beep every lead to `J29` (`+` is `VMAIN`, `-` is `GND`) before power.
 
-Not yet done successfully. The aim is only to see whether the board draws a sensible current and which supply rails appear.
+**Where it stands (2026-12-23, paused):** second run, with `VMAIN` on a socket hole beeped to `J29 +` and ground on a
+beeped hole of the other edge connector: supply held 24.00 V at 0.000 A. No voltages measured yet, so it is not known
+whether power reaches the board. Next: with output on, read `J29 +`, `+3.3VSUSC`, `+12VSUSC`, `VSYS`, `+12V`.
+
+The aim is only to see whether the board draws a sensible current and which supply rails appear.
 No CPU board, no motors, nothing else connected.
 
 ## Before the supply goes on
