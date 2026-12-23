@@ -68,7 +68,10 @@ Printed `6045-A`, `(c) 2000-2005 iRobot`, `Power3 PackBot Bd`; date code `0636A`
 | Probe points on the back | `GND` and `VMAIN` pads near one heat sink; `PWRON`, `VBRAKE`, `VMAINSENSE` and the supply rails |
 | Ethernet switch | Kendin `KS8997` with two Pulse `H1164` transformer packs |
 
-Not traced: whether `J29` connects straight to `VMAIN`, what else `VMAIN` feeds and at what rating, and whether
+Measured unpowered ([results](../hardware/pinouts/power-trace.json)): `J29 +` is `VMAIN`, `J29 -` is `GND`, and `VMAIN`,
+`VSYS` and `GND` are not shorted to each other.
+
+Not traced: what else `VMAIN` feeds and at what rating, and whether
 something has to assert `PWRON` before the board starts.
 
 ## Differences from the prior art

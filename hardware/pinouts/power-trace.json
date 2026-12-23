@@ -1,0 +1,66 @@
+{
+ "rev": 8,
+ "connectors": [
+  {
+   "name": "J29",
+   "photo": "j29.jpg",
+   "pins": [
+    {
+     "label": "+",
+     "x": 0.45,
+     "y": 0.51
+    },
+    {
+     "label": "-",
+     "x": 0.52,
+     "y": 0.51
+    }
+   ]
+  }
+ ],
+ "results": {
+  "VMAIN | GND": {
+   "a": "VMAIN",
+   "b": "GND",
+   "value": "open",
+   "at": "2026-12-23T21:45:01.044Z"
+  },
+  "VSYS | GND": {
+   "a": "VSYS",
+   "b": "GND",
+   "value": "open",
+   "at": "2026-12-23T21:45:47.177Z"
+  },
+  "VSYS | VMAIN": {
+   "a": "VSYS",
+   "b": "VMAIN",
+   "value": "open",
+   "at": "2026-12-23T21:46:17.529Z"
+  },
+  "GND | J29 +": {
+   "a": "GND",
+   "b": "J29 +",
+   "value": "433 ohm",
+   "at": "2026-12-23T21:48:18.111Z"
+  },
+  "GND | J29 -": {
+   "a": "GND",
+   "b": "J29 -",
+   "value": "beep",
+   "at": "2026-12-23T21:48:29.827Z"
+  },
+  "VMAIN | J29 +": {
+   "a": "VMAIN",
+   "b": "J29 +",
+   "value": "beep",
+   "at": "2026-12-23T21:49:54.578Z",
+   "note": "rechecked with firmer contact; first try read open"
+  },
+  "VSYS | J29 +": {
+   "a": "VSYS",
+   "b": "J29 +",
+   "value": "open",
+   "at": "2026-12-23T21:51:12.612Z"
+  }
+ }
+}
