@@ -20,5 +20,13 @@ Print at 100% ("actual size"), check the 100 mm line with a ruler, and cut along
 
 Originals go in the private repository: they carry location data.
 
-Stitching and alignment code is not written yet. Parts that stand above the board will shift with the viewing
-angle, so only the board surface can line up exactly.
+## Processing
+
+- `rectify.py` flattens an overview into a to-scale, top-down image.
+- `overlay.py` lays the mirrored back over the front.
+
+If a board sits raised or uneven, put one spare card flat on it: that gives its height. Shoot twice with the card in
+different places, so nothing stays hidden.
+
+Matching close-ups to the overview is not written yet. Parts that stand above the board shift with the viewing angle,
+so only the board surface can line up exactly.

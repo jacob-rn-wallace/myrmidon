@@ -42,6 +42,18 @@ Pulling and wiggling alone did not move it. Desoldering the blades is not needed
 Seen near these connectors, read from photos: what appear to be Intersil `HIP4082` H-bridge drivers,
 `F3205S` MOSFETs and 5 mΩ resistors (presumably current sensing). The circuit has not been traced.
 
+## PC Card board
+
+Printed `6043-A`, `(c) 2000-2005 iRobot`, `PCMCIA2 PackBot Bd`; date code `0636A`.
+
+| Item | What is printed or seen |
+|---|---|
+| CardBus controller | Texas Instruments `PCI1225PDV`, two slots |
+| Card power switch | Texas Instruments `TPS2206I` |
+| Cards fitted | The 802.11b card in one slot; the other slot empty |
+| Antennas | Two coax leads from the card end in connectors at the left and right edges of the board |
+| Size | Outer mounting holes about 147 mm centre to centre (from photos, not yet checked with a ruler) |
+
 ## Differences from the prior art
 
 The sources in the README describe a Kontron single-board computer with a Celeron M, a 512 MB card and, for the
