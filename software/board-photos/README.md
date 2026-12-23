@@ -23,6 +23,7 @@ Originals go in the private repository: they carry location data.
 ## Processing
 
 - `rectify.py` flattens an overview into a to-scale, top-down image.
+- `merge.py` combines two shots of one side so the spare card disappears.
 - `overlay.py` lays the mirrored back over the front.
 
 If a board sits raised or uneven, put one spare card flat on it: that gives its height. Shoot twice with the card in

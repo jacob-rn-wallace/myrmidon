@@ -54,6 +54,23 @@ Printed `6043-A`, `(c) 2000-2005 iRobot`, `PCMCIA2 PackBot Bd`; date code `0636A
 | Antennas | Two coax leads from the card end in connectors at the left and right edges of the board |
 | Size | Outer mounting holes about 147 mm centre to centre (from photos, not yet checked with a ruler) |
 
+## Power board (the bottom board)
+
+Printed `6045-A`, `(c) 2000-2005 iRobot`, `Power3 PackBot Bd`; date code `0636A`.
+
+| Item | What is printed or seen |
+|---|---|
+| Power input | `J29`, a small two-pin connector labelled `VMAIN INPUT CONNECTOR`, marked `+` and `-` |
+| Regulator beside it | Linear Technology `LTC1628CG-SYNC`. Its [datasheet](https://www.analog.com/en/products/ltc1628-sync.html) gives 3.5 to 30 V operating, 36 V absolute maximum |
+| `VMAIN` to `VSYS` | A transistor labelled with `VMAIN` on one side and `VSYS` on the other, in two places |
+| Motor connectors | Labelled `RIGHT DRIVE MOTOR`, `LEFT DRIVE MOTOR` and `FLIPPER MOTOR`, with `B` and `R` for the wire colours |
+| Test headers | `RIGHT TEST`, `FLIPPER TEST`, `LEFT MOTOR` |
+| Probe points on the back | `GND` and `VMAIN` pads near one heat sink; `PWRON`, `VBRAKE`, `VMAINSENSE` and the supply rails |
+| Ethernet switch | Kendin `KS8997` with two Pulse `H1164` transformer packs |
+
+Not traced: whether `J29` connects straight to `VMAIN`, what else `VMAIN` feeds and at what rating, and whether
+something has to assert `PWRON` before the board starts.
+
 ## Differences from the prior art
 
 The sources in the README describe a Kontron single-board computer with a Celeron M, a 512 MB card and, for the
