@@ -74,6 +74,11 @@ Measured unpowered ([results](../hardware/pinouts/power-trace.json)): `J29 +` is
 Not traced: what else `VMAIN` feeds and at what rating, and whether
 something has to assert `PWRON` before the board starts.
 
+## Power button
+On the back of the robot, on a small separate board beside the circular military-style Ethernet connector and the
+antennae (reported by the owner, 2026-12-23). Its wiring has not been traced; it is the first place to look for what
+drives `PWRON` (inference).
+
 ## Differences from the prior art
 
 The sources in the README describe a Kontron single-board computer with a Celeron M, a 512 MB card and, for the

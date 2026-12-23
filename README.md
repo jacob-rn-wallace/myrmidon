@@ -92,7 +92,7 @@ Please open an issue or discussion before proposing major architectural changes 
 
 Two bodies of public hands-on work are known:
 
-- [Emily Astranova](https://emilyastranova.dev/posts/owning-the-packbot/) and Patrick Kiley (2026) — teardown, software stack, network protocols and control of a PackBot 510; also presented as [Black Hat USA 2026 slides](https://i.blackhat.com/BH-USA-26/Presentations/BHUS26-Kiley-Render_Safe-Slides.pdf). The article describes itself as work in progress; verify against hardware.
+- [Emily Astranova](https://emilyastranova.dev/posts/owning-the-packbot/) and Patrick Kiley (2026) — teardown, software stack, network protocols and control of a PackBot 510; also presented as [Black Hat USA 2026 slides](https://i.blackhat.com/BH-USA-26/Presentations/BHUS26-Kiley-Render_Safe-Slides.pdf). The article describes itself as work in progress; verify against hardware. The same authors also gave a DEF CON 34 talk, "Hacking the EOD Bot: How I Learned to Love the Boomba".
 - [@Alpha10six on Twitter](https://twitter.com/Alpha10six) — refurbishment and disassembly of several PackBot models. His work provided the disassembly guidance that started this project.
 
 Check both before duplicating effort or making assumptions about undocumented systems.
