@@ -28,6 +28,20 @@ first-generation (500 series) PackBot EOD, not a 510. This is an inference.
 `VMAIN` is presumably the battery bus and `VSYS` a switched or derived supply. Neither is confirmed. Do not feed
 power into any labelled point until it has been traced from the battery contacts.
 
+## Motor connectors
+
+Each motor's two power wires (pink and black on the pairs we have seen) end in clear-sleeved female spade
+connectors on flat blades soldered to the bottom board. To remove one (worked out on our unit, unpowered):
+
+1. The connector is held by a **dimple on the side opposite the curled edges** of its metal receptacle.
+2. Push in at the dimple with a small flat screwdriver or similar.
+3. At the same time, wiggle the connector off with needle-nose pliers.
+
+Pulling and wiggling alone did not move it. Desoldering the blades is not needed.
+
+Seen near these connectors, read from photos: what appear to be Intersil `HIP4082` H-bridge drivers,
+`F3205S` MOSFETs and 5 mΩ resistors (presumably current sensing). The circuit has not been traced.
+
 ## Differences from the prior art
 
 The sources in the README describe a Kontron single-board computer with a Celeron M, a 512 MB card and, for the
