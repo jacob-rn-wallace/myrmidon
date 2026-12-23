@@ -33,6 +33,18 @@ This covers the Tcl code only, not the compiled programs under it.
 3. It sets up brakes and motors, then switches to **closed-loop control**. No command to move at startup was found.
    **Keep motors unplugged, or tracks and flipper off the bench, the first time.**
 
+## The power board needs the CPU board to start it
+Read from `rc.sysinit` and a disassembly of the `fnpackbot` kernel module (2026-12-23):
+
+- The power board's Xilinx Spartan has no configuration until the CPU boots. `fn_programpb` hands the image file to
+  the driver, which sends it over the ISA bus. The driver pulses a PIIX4 general-purpose output (GPO25) and writes
+  bytes to I/O port `0x62`, then to `0x66` for a second image of the same size.
+- The file is 260026 bytes, two images of 130013 bytes. That fits an XC2S150 (inference from the size).
+- The `PackbotPower1` FARnet node that `rcv.tcl` requires is therefore only there after this step.
+- So the CPU board's supply cannot depend on this FPGA. Whatever turns the board on (`PWRON`, a switch) is probably
+  in hardware, and nothing read so far says what drives it. The scripts and driver show no software power-on for
+  the board itself.
+
 ## Power and batteries
 - The code's fallback bus voltage is 28 V. That fits two 4S battery sections in series, but it is not a measured input
   requirement.
