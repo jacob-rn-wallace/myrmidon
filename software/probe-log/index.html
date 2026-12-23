@@ -64,7 +64,10 @@ function render() {
 
   const box = $('photo'); box.textContent = '';
   const c = S.connectors[sel];
-  if (c && c.photo) {
+  // A photo only when it matters: otherwise it reads as if its pins were the ones to probe.
+  const wanted = c && ($('place').checked || !t || t.conn === c.name);
+  if (t && !t.conn && !$('place').checked) box.append(el('p', 'Both points are labelled on the board itself.'));
+  if (c && c.photo && wanted) {
     const wrap = el('div', null, 'photo'), img = el('img');
     img.src = '/photo/' + encodeURIComponent(c.photo) + q;
     img.onclick = e => {
