@@ -2,7 +2,7 @@
 
 The PackBot's computer reportedly stores its operating system and software on a CompactFlash card (see the
 prior art in the README, which describes a 512 MB card; the card in our unit is 256 MB). Take a full image of it
-before the robot is ever powered. Not yet done on our unit.
+before the robot is powered. Done on our unit on 2026-12-23; see [cf-card-findings.md](cf-card-findings.md).
 
 ## Before removing the card
 - All power disconnected. Take anti-static precautions.
