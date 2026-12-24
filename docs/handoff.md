@@ -35,11 +35,15 @@ never been powered by us.
 1. **Emulate the motor electronics** (the owner asked for this on 2026-12-24). The card's control program now runs in
    the virtual machine with its motor side intact, against pretend boards: the wheels turn, the speed control settles
    and the brakes work. How the pretend boards behave is a simple guess and has not been checked against real ones.
-   Still cut out: the I2C side (payload detection and calibration), which is next.
+   Payload detection, battery readings and calibration now work the same way, so nothing in the card's scripts is cut
+   out or edited any more. Arm movement has not been tried.
 2. The discrete commands (brakes, lights, cameras and so on), which our client cannot send yet.
 
 Answered on 2026-12-24, in the virtual machine only: when the link is lost, the control program stops the wheels and
 then sets the brakes by itself. Details are held privately until reviewed.
+
+Also in the virtual machine: missing or damaged calibration data does **not** stop the wheels, although the card's own
+script says it should. Do not count on it to keep the robot still.
 
 Do not join the rear stack board to the power board directly: it may only connect through a side panel, and its `U2`
 is damaged.
