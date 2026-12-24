@@ -34,9 +34,10 @@ never been powered by us.
    the virtual machine with its motor side intact, against pretend boards: the wheels turn, the speed control settles
    and the brakes work. How the pretend boards behave is a simple guess and has not been checked against real ones.
    Payload detection, battery readings and calibration now work the same way, so nothing in the card's scripts is cut
-   out or edited any more. Arm movement has not been tried.
-2. Our client can now also send brake, light and camera settings and move the arm joints and flipper, tested in the
-   virtual machine only. Not done: showing the camera picture.
+   out or edited any more. The arm joints and
+   flipper move too, with no weight or end stops simulated.
+2. Our client can now also send brake, light and camera settings and move the arm joints and flipper, and receive both
+   camera pictures. All of it is tested in the virtual machine only, the pictures with made-up cameras.
 
 Answered on 2026-12-24, in the virtual machine only: when the link is lost, the control program stops the wheels and
 then sets the brakes by itself. Details are held privately until reviewed.
