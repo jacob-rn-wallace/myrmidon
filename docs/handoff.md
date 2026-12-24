@@ -1,8 +1,16 @@
 # Handoff: where the work stands (2026-12-24)
 
+## Starting a session
+This file is the status of the whole project. Work that cannot be public is in the private repository
+`myrmidon-private`, cloned beside this one; a session with access starts there and reads its `CLAUDE.md`,
+`tools/README.md` and the notes in `held/`. The public repository must stay usable without it.
+
+The work splits in two: hardware, which needs the owner at the bench, and software, which does not.
+
 ## State of the robot
 All boards are separated, the motors are disconnected, and the original CompactFlash card has been removed and put
-away. The robot's software has never been run by us, and the CPU board has never been powered by us.
+away. The robot's software has never been run on the robot by us (only in a virtual machine), and the CPU board has
+never been powered by us.
 
 ## Done
 - The card is imaged and its software read: [cf-card-findings.md](cf-card-findings.md). The image is kept twice,
@@ -14,19 +22,22 @@ away. The robot's software has never been run by us, and the CPU board has never
 - The rear stack board and power button are identified: [board-observations.md](board-observations.md).
 - One side panel is mapped, pin to pin. Results are held privately until reviewed.
 
-## Next, in rough order
-1. Map the left side panel (`software/probe-log`, `/map`), panels unplugged and unpowered.
+## Next: hardware, in rough order
+1. Map the left side panel (`software/probe-log`, `/map`), panels unplugged and unpowered. The owner planned to do
+   this next.
 2. Find which side panel connector the rear stack board plugs into, then where the power button's two black wires
    arrive on the power board. Beep them against ground, `PWRON` and `J29 +`, with no power applied.
 3. With 24 V on the power board alone, read `J29 +`, `+3.3VSUSC`, `+12VSUSC`, `VSYS` and `+12V`
    ([first-power.md](first-power.md)).
 4. Work out how the CPU board is powered before trying to boot it from the working card.
 
-An emulator of the motor electronics is being tried, so that the card's software can run in the virtual machine with
-fewer pieces removed. It can present a single board so far; details are held privately.
-
-Software work that needs no hardware: the discrete commands (brakes, lights and so on). What the control program does
-when commands stop arriving has been measured in the virtual machine; details are held privately until reviewed.
+## Next: software, no hardware needed
+1. **Emulate the motor electronics** (the owner asked about this on 2026-12-24 and said to go ahead). The aim is to
+   run the card's software in the virtual machine with nothing cut out. So far a stand-in can present one board, which
+   the card's own tools name; several boards together do not yet settle, which is the next problem.
+2. The discrete commands (brakes, lights, cameras and so on), which our client cannot send yet.
+3. What the brakes do when the link is lost. The control program's reaction to lost commands has been measured in the
+   virtual machine; details are held privately until reviewed.
 
 Do not join the rear stack board to the power board directly: it may only connect through a side panel, and its `U2`
 is damaged.
