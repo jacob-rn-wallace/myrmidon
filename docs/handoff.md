@@ -40,6 +40,8 @@ never been powered by us.
    camera pictures. All of it is tested in the virtual machine only, the pictures with made-up cameras.
 3. A control window for the client, used with a gamepad: driving, flippers, brake and both pictures work in the virtual
    machine. Still to do: the camera and arm modes.
+4. A first model of the robot (sizes, arm lengths, weights; partly guesses) that drives, tilts, climbs and tips over in a
+   simple made-up scene, which the pretend cameras show. Its guesses, above all weights, need measuring on the real robot.
 
 Answered on 2026-12-24, in the virtual machine only: when the link is lost, the control program stops the wheels and
 then sets the brakes by itself. Details are held privately until reviewed.
