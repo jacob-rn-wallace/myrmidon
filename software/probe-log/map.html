@@ -11,9 +11,11 @@
  .grid button{padding:8px 0;font-size:11px;min-width:30px}
  .grid button.src{background:#ff6b6b;color:#000} .grid button.hit{background:#ffd400;color:#000}
  .grid button.done{border-color:#4a8}
+ #parts button.on{background:#4a8;color:#000}
  table{border-collapse:collapse;width:100%} td{border-bottom:1px solid #333;padding:4px}
 </style></head><body>
 <p><b>Unpowered only,</b> with the part unplugged from every board and cable.</p>
+<div class="row" id="parts"></div>
 <div id="now"></div>
 <div class="row"><button id="next">Save and next pin</button><button id="chassis">Also beeps to bare metal</button>
  <button id="skip">Skip pin</button><button id="undo">Undo last pin</button></div>
@@ -27,13 +29,13 @@ order the connectors were added, so add the smallest first.</p>
 <h3>Found</h3><table id="found"></table>
 <script>
 const $ = id => document.getElementById(id), q = location.search;
-let S = { rev: 0, connectors: [], results: {} }, hits = new Set(), history = [];
+let S = { rev: 0, connectors: [], results: {} }, hits = new Set(), history = [], part = null;
 const pins = c => Array.from({ length: c.rows * c.cols }, (_, i) =>
   `${c.panel} ${c.name} ${Math.floor(i / c.cols) + 1}-${i % c.cols + 1}`);
-const all = () => S.connectors.flatMap(pins);
 // A pin already found beeping to an earlier one is on a known net and is not probed again.
 const known = () => new Set(Object.entries(S.results).flatMap(([k, r]) => [k, ...r.hits]));
-const source = () => { const k = known(); return all().find(p => !k.has(p)); };
+const parts = () => [...new Set(S.connectors.map(c => c.panel))];
+const source = () => { const k = known(); return S.connectors.filter(c => c.panel === part).flatMap(pins).find(p => !k.has(p)); };
 
 async function load() { S = await (await fetch('/state' + q)).json(); S.results ||= {}; render(); }
 async function save() {
@@ -44,8 +46,14 @@ async function save() {
 }
 function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
 function render() {
-  const src = source(), k = known(), part = src && src.split(' ')[0];
-  $('now').textContent = src ? 'Red probe on: ' + src : S.connectors.length ? 'All pins mapped.' : 'Add a connector to start.';
+  if (!parts().includes(part)) part = parts().at(-1);      // start on the part added last
+  const src = source(), k = known();
+  $('parts').replaceChildren(...parts().map(p => {
+    const b = el('button', p, p === part ? 'on' : '');
+    b.onclick = () => { part = p; hits = new Set(); render(); };
+    return b;
+  }));
+  $('now').textContent = src ? 'Red probe on: ' + src : S.connectors.length ? `All pins of ${part} mapped.` : 'Add a connector to start.';
   $('chassis').textContent = hits.has('chassis') ? 'Beeps to bare metal ✓' : 'Also beeps to bare metal';
   $('grids').replaceChildren(...S.connectors.filter(c => c.panel === part).flatMap(c => {
     const grid = el('div', null, 'grid'); grid.style.gridTemplateColumns = `repeat(${c.cols},1fr)`;
@@ -73,7 +81,7 @@ $('add').onclick = () => {
   const panel = $('panel').value.trim(), name = $('name').value.trim(), rows = +$('rows').value, cols = +$('cols').value;
   if (!panel || !name || /\s/.test(panel + name) || !(rows > 0 && cols > 0)) return alert('Give one-word names and both counts.');
   if (S.connectors.some(c => c.panel === panel && c.name === name)) return alert('Already added.');
-  S.connectors.push({ panel, name, rows, cols }); save();
+  S.connectors.push({ panel, name, rows, cols }); part = panel; hits = new Set(); save();
 };
 load();
 </script></body></html>
