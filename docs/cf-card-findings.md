@@ -19,8 +19,8 @@ we recognise, so the kernel is probably loaded from somewhere else, such as the 
 ## It runs without the robot
 The control program starts in a virtual machine on another computer (QEMU, a current 32-bit kernel, the card's own
 files), with stand-ins for the power board and the payload bus. No motor or sensor data is real there. This lets
-software be tried against the robot's own program before the robot can run it. The setup is kept privately with the
-card files.
+software be tried against the robot's own program before the robot can run it. A client of our own reads status from
+it and sends it drive commands that it accepts. The setup and the interface notes are kept privately until reviewed.
 
 ## Motors named in the motion code
 | Joint | Motor as written |

@@ -9,7 +9,7 @@ away. The robot's software has never been run by us, and the CPU board has never
   outside this repository.
 - A working copy is written to a spare 512 MB card and verified: our own root password, and the control program's
   autostart turned off. It has not been booted.
-- The control program runs in a virtual machine without the robot: [cf-card-findings.md](cf-card-findings.md).
+- The control program runs in a virtual machine without the robot, and our own client talks to it: [cf-card-findings.md](cf-card-findings.md).
 - The power board has been powered alone once with correct wiring: [first-power.md](first-power.md).
 - The rear stack board and power button are identified: [board-observations.md](board-observations.md).
 - One side panel is mapped, pin to pin. Results are held privately until reviewed.
@@ -22,8 +22,8 @@ away. The robot's software has never been run by us, and the CPU board has never
    ([first-power.md](first-power.md)).
 4. Work out how the CPU board is powered before trying to boot it from the working card.
 
-Software work that needs no hardware: work out the control program's network format and write a client for it, tested
-against the virtual machine.
+Software work that needs no hardware: the discrete commands (brakes, lights and so on) and what the control program
+does when commands stop arriving.
 
 Do not join the rear stack board to the power board directly: it may only connect through a side panel, and its `U2`
 is damaged.
