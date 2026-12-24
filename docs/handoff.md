@@ -32,12 +32,14 @@ never been powered by us.
 4. Work out how the CPU board is powered before trying to boot it from the working card.
 
 ## Next: software, no hardware needed
-1. **Emulate the motor electronics** (the owner asked about this on 2026-12-24 and said to go ahead). The aim is to
-   run the card's software in the virtual machine with nothing cut out. So far a stand-in can present one board, which
-   the card's own tools name; several boards together do not yet settle, which is the next problem.
+1. **Emulate the motor electronics** (the owner asked for this on 2026-12-24). The card's control program now runs in
+   the virtual machine with its motor side intact, against pretend boards: the wheels turn, the speed control settles
+   and the brakes work. How the pretend boards behave is a simple guess and has not been checked against real ones.
+   Still cut out: the I2C side (payload detection and calibration), which is next.
 2. The discrete commands (brakes, lights, cameras and so on), which our client cannot send yet.
-3. What the brakes do when the link is lost. The control program's reaction to lost commands has been measured in the
-   virtual machine; details are held privately until reviewed.
+
+Answered on 2026-12-24, in the virtual machine only: when the link is lost, the control program stops the wheels and
+then sets the brakes by itself. Details are held privately until reviewed.
 
 Do not join the rear stack board to the power board directly: it may only connect through a side panel, and its `U2`
 is damaged.
