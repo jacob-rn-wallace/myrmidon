@@ -30,7 +30,7 @@ is damaged.
 - Is the power board still sound after the wrong-hole test? It drew no current on 24 V, and its rails are unread.
 - Where does the kernel load from? The card's boot sector has no recognisable bootloader (flash on the CPU board is
   a guess).
-- Does the BB-2590 adapter for this model have its own logic? The owner understands from @Alpha10six that it does.
+- Does the BB-2590 adapter for this model have its own logic? The owner understands that it does.
   We have no adapter and are feeding `VMAIN` from a bench supply instead.
 - Outer mounting hole spacing of the PC Card board (about 147 mm from photos) still needs a ruler.
 
