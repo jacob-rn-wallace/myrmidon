@@ -63,6 +63,21 @@ is damaged.
   We have no adapter and are feeding `VMAIN` from a bench supply instead.
 - Outer mounting hole spacing of the PC Card board (about 147 mm from photos) still needs a ruler.
 
+## Mast and sensor head of our own
+The owner has no arm and does not expect to get one soon (2026-12-24). The plan is a custom mast with a sensor and payload
+head, modelled on the flat head of the PackBot Explorer. No design decisions yet.
+
+**Payload bay mounting holes**, from figure 34 of the US Army's GVR-BOT user's guide (version 01.11, 2020, approved for public
+release): a rectangle 238.89 mm across by 57.15 mm along, 10-32 threads, with the holes on one side 21.21 mm higher than on
+the other. That is for their replacement chassis; the guide says PackBot payload tubs fit its bays, apart from the
+connectors. **Measure ours before making anything.** The guide's connectors and pinout are not the original ones.
+
+First results from the model of the robot (with tracks and flippers, which ours lacks; mast weights are guesses):
+- What decides the climb onto a first step is weight forward and low. A mast at the rear of the deck fails it upright,
+  even with a 1.2 kg head, but manages it folded forward.
+- A camera about 40 to 55 cm above the rear of the deck shows most of the chassis and the floor ahead if its view is about
+  120 degrees wide. A 48-degree view shows a fifth of the chassis at best. So a wide driving camera matters more than height.
+
 ## Bench kit
 Hanmatek HM305 bench supply, Excel XL830L multimeter with one pair of clip leads, jumper wires (male to female and
 male to male), a USB CompactFlash reader and a TRENDnet TU-S9 USB serial adapter.
