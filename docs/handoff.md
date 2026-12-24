@@ -1,4 +1,4 @@
-# Handoff: where the work stands (2026-12-23)
+# Handoff: where the work stands (2026-12-24)
 
 ## State of the robot
 All boards are separated, the motors are disconnected, and the original CompactFlash card has been removed and put
@@ -22,8 +22,8 @@ away. The robot's software has never been run by us, and the CPU board has never
    ([first-power.md](first-power.md)).
 4. Work out how the CPU board is powered before trying to boot it from the working card.
 
-Software work that needs no hardware: the discrete commands (brakes, lights and so on) and what the control program
-does when commands stop arriving.
+Software work that needs no hardware: the discrete commands (brakes, lights and so on). What the control program does
+when commands stop arriving has been measured in the virtual machine; details are held privately until reviewed.
 
 Do not join the rear stack board to the power board directly: it may only connect through a side panel, and its `U2`
 is damaged.
