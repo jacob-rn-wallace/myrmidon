@@ -74,10 +74,16 @@ Measured unpowered ([results](../hardware/pinouts/power-trace.json)): `J29 +` is
 Not traced: what else `VMAIN` feeds and at what rating, and whether
 something has to assert `PWRON` before the board starts.
 
-## Power button
-On the back of the robot, on a small separate board beside the circular military-style Ethernet connector and the
-antennae (reported by the owner, 2026-12-23). Its wiring has not been traced; it is the first place to look for what
-drives `PWRON` (inference).
+## Rear stack board, power button and compass
+From the owner's photos, 2026-12-23.
+
+- The board at the back is printed `Rear Stack Bd`, `(c) 2000-2005 iRobot`, date code `0636A` (the same as the power
+  board). A stack connector at each end.
+- A metal housing on it carries the round rear connector, a sealed push button (the power button, per the owner) and
+  two small lenses, one clear and one amber (indicator lights, inference). An antenna lead ends beside it.
+- The button's wiring has not been traced. It is the first place to look for what drives `PWRON` (inference).
+- The daughterboard on it is a PNI compass module, printed `TCM2.5 V2.4`, with a tilt and heading sensor
+  ([sales sheet](https://dtsheet.com/doc/1368485/tcm2.5_sales-sheet.indd); it talks RS-232).
 
 ## Differences from the prior art
 
