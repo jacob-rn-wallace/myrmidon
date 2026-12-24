@@ -38,6 +38,8 @@ never been powered by us.
    flipper move too, with no weight or end stops simulated.
 2. Our client can now also send brake, light and camera settings and move the arm joints and flipper, and receive both
    camera pictures. All of it is tested in the virtual machine only, the pictures with made-up cameras.
+3. A control window for the client, used with a gamepad: driving, flippers, brake and both pictures work in the virtual
+   machine. Still to do: the camera and arm modes.
 
 Answered on 2026-12-24, in the virtual machine only: when the link is lost, the control program stops the wheels and
 then sets the brakes by itself. Details are held privately until reviewed.
