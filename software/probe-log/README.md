@@ -22,3 +22,6 @@ red probe on the pin named, sweep the black probe, and tap every pin that beeps.
 again. The buttons at the top choose which part you are mapping. Keep maps that may show communications or payload interfaces out of this repository:
 
     python3 probe.py --results ../../../myrmidon-private/held/side-panels.json --port 8771
+
+`python3 labels.py out.pdf` makes printable column-number strips to hold above and below the pins, so you do not lose
+count. Print at 100%. If you know the pin spacing, give it: `--pitch 2.54 --cols 21 12`.
