@@ -22,6 +22,9 @@ away. The robot's software has never been run by us, and the CPU board has never
    ([first-power.md](first-power.md)).
 4. Work out how the CPU board is powered before trying to boot it from the working card.
 
+An emulator of the motor electronics is being tried, so that the card's software can run in the virtual machine with
+fewer pieces removed. It can present a single board so far; details are held privately.
+
 Software work that needs no hardware: the discrete commands (brakes, lights and so on). What the control program does
 when commands stop arriving has been measured in the virtual machine; details are held privately until reviewed.
 
