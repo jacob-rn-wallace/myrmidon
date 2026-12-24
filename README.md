@@ -66,6 +66,7 @@ Work completed to date:
 - Full disassembly and reassembly of the chassis
 - Internal disassembly of one BB-2590 military battery to understand internal structure
 - CompactFlash card imaged and its software read ([findings](docs/cf-card-findings.md))
+- The card's control program run in a virtual machine, with a client of our own talking to it
 - First electrical measurements, and a first bench power-up of the power board alone ([notes](docs/first-power.md))
 
 Where things stand and what comes next: [docs/handoff.md](docs/handoff.md).
