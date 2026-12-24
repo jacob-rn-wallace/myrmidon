@@ -84,9 +84,18 @@ From the owner's photos, 2026-12-23.
   board). A stack connector at each end.
 - A metal housing on it carries the round rear connector, a sealed push button (the power button, per the owner) and
   two small lenses, one clear and one amber (indicator lights, inference). An antenna lead ends beside it.
-- The button's wiring has not been traced. It is the first place to look for what drives `PWRON` (inference).
+- The button is momentary: its contacts beep only while it is held. It has a six-terminal block, with two black wires
+  running from it to the board. Where they go from there has not been traced. It is the first place to look for what
+  drives `PWRON` (inference).
+- The two indicator LEDs have four thin bare leads, beside silkscreen reading `INDICATOR LED`.
 - The daughterboard on it is a PNI compass module, printed `TCM2.5 V2.4`, with a tilt and heading sensor
   ([sales sheet](https://dtsheet.com/doc/1368485/tcm2.5_sales-sheet.indd); it talks RS-232).
+
+## Side panels
+The robot's two side panels each carry a large connector (4 rows of 21 pins on the right panel) and a small one (2
+rows of 12). Some or all of the small ones probably take the rear stack board and the large ones the power board
+(inference, not checked by fitting them). The sources in the README warn that the outside accessory ports mix 24 V pins
+with signal pins, so do not probe them with power on without a pinout.
 
 ## Differences from the prior art
 

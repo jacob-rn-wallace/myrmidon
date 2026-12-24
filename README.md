@@ -65,10 +65,15 @@ Work completed to date:
 
 - Full disassembly and reassembly of the chassis
 - Internal disassembly of one BB-2590 military battery to understand internal structure
+- CompactFlash card imaged and its software read ([findings](docs/cf-card-findings.md))
+- First electrical measurements, and a first bench power-up of the power board alone ([notes](docs/first-power.md))
+
+Where things stand and what comes next: [docs/handoff.md](docs/handoff.md).
 
 Active priorities:
 
-- Get the robot operational using accessible control electronics, bypassing original internals
+- Get the robot's own electronics running from a bench supply and talk to them; replacement control electronics are
+  the fallback
 - Document the BB-2590 battery interface and design a civilian power alternative
 - Begin electrical documentation of the chassis and drive system
 

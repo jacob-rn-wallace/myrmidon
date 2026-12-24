@@ -4,7 +4,8 @@ Read from an image of our unit's 256 MB card on 2026-12-23. Nothing here has bee
 image and the files on it are iRobot's and are not in this repository.
 
 ## Layout
-One Linux partition, ext2, about 70 MB used. Kernel `2.6.17.13-pbapp-2.3.6`.
+One Linux partition, ext2, about 70 MB used. Kernel `2.6.17.13-pbapp-2.3.6`. The card's boot sector has no bootloader
+we recognise, so the kernel is probably loaded from somewhere else, such as the CPU board's flash (inference).
 
 ## The control software is largely readable
 - The main program is `/usr/bin/rcv.tcl`, a Tcl script, with its parts in `/usr/lib/tcl/` (also Tcl). Motion control is

@@ -16,8 +16,8 @@ about the 510 is used here and checked against our hardware. See `docs/board-obs
 
 The project is in its earliest stage. The robot has been fully disassembled
 and reassembled with outside guidance, so the physical structure is understood
-at a hands-on level. No electrical, firmware, or protocol work has been done
-yet.
+at a hands-on level. Electrical and software work began in December 2026: see `docs/handoff.md` for where it
+stands.
 
 **What exists:**
 - One bare PackBot EOD chassis (no payloads, no accessories, no tracks —
@@ -27,8 +27,8 @@ yet.
   structure
 
 **What does not exist yet:**
-- Electrical diagrams or measurements
-- Any firmware or software
+- Electrical diagrams (only a few measurements so far)
+- Any firmware of our own (there are small bench tools in `software/`)
 - Protocol documentation
 - Replacement or replica parts
 
@@ -36,10 +36,9 @@ yet.
 
 ## Goals
 
-**Near-term:** Get the robot operational in any capacity. The most tractable
-path is probably to reuse the chassis and drive motors with different — more
-accessible — control electronics, bypassing the original internals entirely
-for now.
+**Near-term:** Get the robot operational in any capacity. The current approach (owner, December 2026) is to power
+the original electronics from a bench supply and communicate with them. Reusing the chassis and motors with different,
+more accessible control electronics is the fallback.
 
 **Medium-term:** Break the robot's dependence on the BB-2590 military battery.
 This includes understanding the battery interface, designing replica BB-2590

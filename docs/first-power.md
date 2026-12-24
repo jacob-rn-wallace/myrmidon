@@ -11,6 +11,9 @@ whether power reaches the board. Next: with output on, read `J29 +`, `+3.3VSUSC`
 The aim is only to see whether the board draws a sensible current and which supply rails appear.
 No CPU board, no motors, nothing else connected.
 
+After the wrong-hole test, with power off, `J29 +` to `J29 -` still charged like a capacitor and read .477 one way and
+open the other in diode mode, so there was no sign of a short. The `+12V` rail has not been checked under power since.
+
 ## Before the supply goes on
 - Board on a bare wooden table, nothing metal under or near it. All motor connectors empty, and no loose wire ends.
 - Supply **off and disconnected**: set **24 V** and a current limit of **0.25 A**.
