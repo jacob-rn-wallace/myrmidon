@@ -20,7 +20,7 @@ never been powered by us.
 - The control program runs in a virtual machine without the robot, and our own client talks to it: [cf-card-findings.md](cf-card-findings.md).
 - The power board has been powered alone once with correct wiring: [first-power.md](first-power.md).
 - The rear stack board and power button are identified: [board-observations.md](board-observations.md).
-- Both side panels are mapped, pin to pin; three pins on the left need a recheck. Results are held privately until reviewed.
+- Both side panels are mapped, pin to pin. Results are held privately until reviewed.
 
 ## Next: hardware, in rough order
 1. Find which side panel connector the rear stack board plugs into, then where the power button's two black wires
