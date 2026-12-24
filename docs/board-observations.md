@@ -77,7 +77,10 @@ something has to assert `PWRON` before the board starts.
 ## Rear stack board, power button and compass
 From the owner's photos, 2026-12-23.
 
-- The board at the back is printed `Rear Stack Bd`, `(c) 2000-2005 iRobot`, date code `0636A` (the same as the power
+- **`U2` is damaged**: charred pins and soot on the nearby traces, already so when the robot was received. By its
+  package and the five capacitors around it, probably an RS-232 transceiver (inference). Do not power this board as
+  it is.
+- The board at the back is printed `6046-A`, `Rear Stack Bd`, `(c) 2000-2005 iRobot`, date code `0636A` (the same as the power
   board). A stack connector at each end.
 - A metal housing on it carries the round rear connector, a sealed push button (the power button, per the owner) and
   two small lenses, one clear and one amber (indicator lights, inference). An antenna lead ends beside it.
