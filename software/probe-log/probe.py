@@ -50,7 +50,8 @@ def make_handler(results_path, photo_dir, token):
             path, ok = self.route()
             if not ok:
                 return
-            files = {'/': ('index.html', 'text/html; charset=utf-8'), '/plan.js': ('plan.js', 'text/javascript')}
+            files = {'/': ('index.html', 'text/html; charset=utf-8'), '/plan.js': ('plan.js', 'text/javascript'),
+                     '/map': ('map.html', 'text/html; charset=utf-8')}
             if path in files:
                 name, kind = files[path]
                 with open(os.path.join(HERE, name), 'rb') as f:

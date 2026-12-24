@@ -15,3 +15,10 @@ so nothing is published until the photos have been checked. `--lan` uses unencry
 use it only on a network you trust.
 
 `node test_plan.js` checks the test order.
+
+## Pin mapping (`/map`)
+For finding which pins of an unplugged part connect to each other. Add each connector as rows by pins per row, hold the
+red probe on the pin named, sweep the black probe, and tap every pin that beeps. A pin already found is not probed
+again. Keep maps that may show communications or payload interfaces out of this repository:
+
+    python3 probe.py --results ../../../myrmidon-private/held/side-panels.json --port 8771

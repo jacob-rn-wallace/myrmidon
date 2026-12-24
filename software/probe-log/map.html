@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pin map</title>
+<style>
+ body{font:16px system-ui,sans-serif;margin:0 auto;max-width:960px;padding:12px;background:#14171a;color:#e8eaed}
+ button,input{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid #555;background:#23282d;color:inherit}
+ input[type=number]{width:4em}
+ .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+ #now{font-size:26px;margin:8px 0;color:#ff6b6b}
+ .grid{display:grid;gap:3px;margin-bottom:12px;overflow-x:auto}
+ .grid button{padding:8px 0;font-size:11px;min-width:30px}
+ .grid button.src{background:#ff6b6b;color:#000} .grid button.hit{background:#ffd400;color:#000}
+ .grid button.done{border-color:#4a8}
+ table{border-collapse:collapse;width:100%} td{border-bottom:1px solid #333;padding:4px}
+</style></head><body>
+<p><b>Unpowered only,</b> with the part unplugged from every board and cable.</p>
+<div id="now"></div>
+<div class="row"><button id="next">Save and next pin</button><button id="chassis">Also beeps to bare metal</button>
+ <button id="skip">Skip pin</button><button id="undo">Undo last pin</button></div>
+<div id="grids"></div>
+<h3>Add a connector</h3>
+<div class="row"><input id="panel" placeholder="part, e.g. right" size="14"><input id="name" placeholder="connector, e.g. small" size="18">
+ rows <input id="rows" type="number" min="1" value="2"> pins per row <input id="cols" type="number" min="1" value="12">
+ <button id="add">Add</button></div>
+<p>Number rows from the top and pins from the left, with the part held the same way every time. Pins are probed in the
+order the connectors were added, so add the smallest first.</p>
+<h3>Found</h3><table id="found"></table>
+<script>
+const $ = id => document.getElementById(id), q = location.search;
+let S = { rev: 0, connectors: [], results: {} }, hits = new Set(), history = [];
+const pins = c => Array.from({ length: c.rows * c.cols }, (_, i) =>
+  `${c.panel} ${c.name} ${Math.floor(i / c.cols) + 1}-${i % c.cols + 1}`);
+const all = () => S.connectors.flatMap(pins);
+// A pin already found beeping to an earlier one is on a known net and is not probed again.
+const known = () => new Set(Object.entries(S.results).flatMap(([k, r]) => [k, ...r.hits]));
+const source = () => { const k = known(); return all().find(p => !k.has(p)); };
+
+async function load() { S = await (await fetch('/state' + q)).json(); S.results ||= {}; render(); }
+async function save() {
+  const r = await fetch('/state' + q, { method: 'PUT', body: JSON.stringify(S) }), j = await r.json();
+  if (r.status === 409) { S = j; alert('Another device saved first. Reloaded; repeat your last tap.'); }
+  else if (r.ok) S.rev = j.rev; else alert('Not saved: ' + j.error);
+  render();
+}
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function render() {
+  const src = source(), k = known(), part = src && src.split(' ')[0];
+  $('now').textContent = src ? 'Red probe on: ' + src : S.connectors.length ? 'All pins mapped.' : 'Add a connector to start.';
+  $('chassis').textContent = hits.has('chassis') ? 'Beeps to bare metal ✓' : 'Also beeps to bare metal';
+  $('grids').replaceChildren(...S.connectors.filter(c => c.panel === part).flatMap(c => {
+    const grid = el('div', null, 'grid'); grid.style.gridTemplateColumns = `repeat(${c.cols},1fr)`;
+    for (const p of pins(c)) {
+      const b = el('button', p.split(' ').pop(), p === src ? 'src' : hits.has(p) ? 'hit' : k.has(p) ? 'done' : '');
+      b.onclick = () => { if (p !== src) { hits.has(p) ? hits.delete(p) : hits.add(p); render(); } };
+      grid.append(b);
+    }
+    return [el('h3', `${c.panel} ${c.name}`), grid];
+  }));
+  $('found').replaceChildren(...Object.entries(S.results).filter(([, r]) => r.hits.length).map(([pin, r]) => {
+    const tr = el('tr'); tr.append(el('td', pin), el('td', r.hits.join(', '))); return tr;
+  }));
+}
+function record(skipped) {
+  const src = source(); if (!src) return;
+  S.results[src] = { hits: skipped ? [] : [...hits], skipped, at: new Date().toISOString() };
+  history.push(src); hits = new Set(); save();
+}
+$('next').onclick = () => record(false);
+$('skip').onclick = () => record(true);
+$('chassis').onclick = () => { hits.has('chassis') ? hits.delete('chassis') : hits.add('chassis'); render(); };
+$('undo').onclick = () => { const k = history.pop(); if (k) { delete S.results[k]; hits = new Set(); save(); } };
+$('add').onclick = () => {
+  const panel = $('panel').value.trim(), name = $('name').value.trim(), rows = +$('rows').value, cols = +$('cols').value;
+  if (!panel || !name || /\s/.test(panel + name) || !(rows > 0 && cols > 0)) return alert('Give one-word names and both counts.');
+  if (S.connectors.some(c => c.panel === panel && c.name === name)) return alert('Already added.');
+  S.connectors.push({ panel, name, rows, cols }); save();
+};
+load();
+</script></body></html>
