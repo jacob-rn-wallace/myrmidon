@@ -20,16 +20,14 @@ never been powered by us.
 - The control program runs in a virtual machine without the robot, and our own client talks to it: [cf-card-findings.md](cf-card-findings.md).
 - The power board has been powered alone once with correct wiring: [first-power.md](first-power.md).
 - The rear stack board and power button are identified: [board-observations.md](board-observations.md).
-- One side panel is mapped, pin to pin. Results are held privately until reviewed.
+- Both side panels are mapped, pin to pin. Results are held privately until reviewed.
 
 ## Next: hardware, in rough order
-1. Map the left side panel (`software/probe-log`, `/map`), panels unplugged and unpowered. The owner planned to do
-   this next.
-2. Find which side panel connector the rear stack board plugs into, then where the power button's two black wires
+1. Find which side panel connector the rear stack board plugs into, then where the power button's two black wires
    arrive on the power board. Beep them against ground, `PWRON` and `J29 +`, with no power applied.
-3. With 24 V on the power board alone, read `J29 +`, `+3.3VSUSC`, `+12VSUSC`, `VSYS` and `+12V`
+2. With 24 V on the power board alone, read `J29 +`, `+3.3VSUSC`, `+12VSUSC`, `VSYS` and `+12V`
    ([first-power.md](first-power.md)).
-4. Work out how the CPU board is powered before trying to boot it from the working card.
+3. Work out how the CPU board is powered before trying to boot it from the working card.
 
 ## Next: software, no hardware needed
 1. **Emulate the motor electronics** (the owner asked for this on 2026-12-24). The card's control program now runs in
