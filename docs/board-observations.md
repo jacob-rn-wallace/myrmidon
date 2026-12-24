@@ -92,7 +92,7 @@ From the owner's photos, 2026-12-23.
   ([sales sheet](https://dtsheet.com/doc/1368485/tcm2.5_sales-sheet.indd); it talks RS-232).
 
 ## Side panels
-The robot's two side panels each carry a large connector (4 rows of 21 pins) and a small one (2
+The robot's two side panels each carry a large connector (4 rows of 21 pins, 2.54 mm apart) and a small one (2
 rows of 12). Some or all of the small ones probably take the rear stack board and the large ones the power board
 (inference, not checked by fitting them). The sources in the README warn that the outside accessory ports mix 24 V pins
 with signal pins, so do not probe them with power on without a pinout.
