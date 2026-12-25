@@ -98,9 +98,17 @@ deck, nose first, flippers up to meet the first step and then flat, at 0.15, 0.3
 | 1.3 kg | over the middle | 20 cm behind the middle |
 | 1.6 kg | 13 cm ahead of the middle | over the middle |
 
-At 26 cm behind the middle, 1.3 kg gets up only at 0.8 m/s, on momentum, and even at 30 cm above the deck it falls at 0.15 m/s. Tail
-first it can get up from there, as the owner found by driving it, but in the model only with the flippers swinging at the right
-moment. With the head over the middle, a 120-degree camera still shows both flippers and the floor ahead, but about half of
+At 26 cm behind the middle, 1.3 kg gets up nose first only at 0.8 m/s, on momentum, and even at 30 cm above the deck it falls at
+0.15 m/s.
+
+**Tail first works with the head at the rear** (the owner's way, found by driving it): tail against the first riser, push the
+flippers down while driving backwards so that the robot walks up the riser, then bring them flat once the tail is on the step.
+In the model this climbs at all three speeds with 1.3, 1.6 and 2.56 kg, 46 cm up and 26 cm behind the middle, leaning at most
+about 33 degrees. Leaving the flippers down also works in many cases, but it can get stuck at 0.15 m/s. So the head need not
+move forward for stairs if the robot backs up them. The model's flippers go exactly where they are told; whether the real ones
+can lift the robot like this is not known.
+
+With the head over the middle, a 120-degree camera still shows both flippers and the floor ahead, but about half of
 the deck instead of nine tenths; the part it loses is at the rear. Tracks never slip in the model.
 
 ## Bench kit
