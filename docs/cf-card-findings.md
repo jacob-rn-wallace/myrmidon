@@ -51,6 +51,11 @@ take shaft and mounting sizes from the real ones.
 One of our drive motors, measured by the owner (2026-12-24), is 40 mm across with a body about 68.6 mm long. That fits the
 RE 40: the catalogue's 71 mm includes a narrower step at the back, and its drawing, scaled, gives 68.6 mm without it.
 
+The flipper motor is still in its gearbox housing. The exposed rear end of the motor measures about 24.3 mm across (owner,
+2026-12-24). That fits the RE 25: its rear cap is slightly narrower than the 25 mm body, about 24.3 to 24.4 mm scaled from the
+drawing. Its length and winding are not checked. An exposed disc with a ring of small marks sits on the rear shaft, probably the
+encoder disc: do not touch, bend or grip it.
+
 Catalogue: [RE 40](https://www.maxongroup.com/medias/sys_master/root/9398013394974/Cataloge-Page-EN-163.pdf) and
 [RE 16](https://www.maxongroup.com/medias/sys_master/root/9398012805150/Cataloge-Page-EN-155.pdf) pages of 2025;
 RE 25 on page 136 of the [2020 catalogue](https://people.ece.ubc.ca/leos/pdf/datasheets/Maxon/MaxonCat.pdf).
