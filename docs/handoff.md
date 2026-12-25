@@ -90,6 +90,19 @@ later. Highest it could be and still climb and back down 17 cm stairs in the mod
 | 1.3 kg | 30 cm | 60 cm or more | 60 cm or more |
 | 2.56 kg (said of the original head) | not at 15 cm | 15 cm | 46 cm |
 
+**That table is too kind: it was tried at 0.3 m/s only, and climbing slower is harder.** Tried again with the head 46 cm above the
+deck, nose first, flippers up to meet the first step and then flat, at 0.15, 0.3 and 0.8 m/s:
+
+| Head, with whatever holds it up | Climbs at all three speeds from | At 0.3 and 0.8 m/s from |
+|---|---|---|
+| 1.3 kg | over the middle | 20 cm behind the middle |
+| 1.6 kg | 13 cm ahead of the middle | over the middle |
+
+At 26 cm behind the middle, 1.3 kg gets up only at 0.8 m/s, on momentum, and even at 30 cm above the deck it falls at 0.15 m/s. Tail
+first it can get up from there, as the owner found by driving it, but in the model only with the flippers swinging at the right
+moment. With the head over the middle, a 120-degree camera still shows both flippers and the floor ahead, but about half of
+the deck instead of nine tenths; the part it loses is at the rear. Tracks never slip in the model.
+
 ## Bench kit
 Hanmatek HM305 bench supply, Excel XL830L multimeter with one pair of clip leads, jumper wires (male to female and
 male to male), a USB CompactFlash reader and a TRENDnet TU-S9 USB serial adapter.
