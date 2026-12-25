@@ -60,6 +60,8 @@ myrmidon/
 The project is in its earliest stage. One physical specimen is in hand:
 
 - **PackBot EOD chassis** — bare chassis, no payloads, no accessories, no tracks (wheels only); primary subject
+- **Loose parts** received 2026-12-25: one main track, three flippers and smaller items, not yet tried on the chassis
+  ([list](parts/parts-received.md))
 
 Work completed to date:
 

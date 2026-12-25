@@ -7,10 +7,15 @@ This file is the status of the whole project. Work that cannot be public is in t
 
 The work splits in two: hardware, which needs the owner at the bench, and software, which does not.
 
+**Paused by the owner on 2026-12-25**, hardware and software.
+
 ## State of the robot
 All boards are separated, the motors are disconnected, and the original CompactFlash card has been removed and put
 away. The robot's software has never been run on the robot by us (only in a virtual machine), and the CPU board has
 never been powered by us.
+
+One main track, three flippers and some smaller parts arrived on 2026-12-25. Whether they fit is not known:
+[parts-received.md](../parts/parts-received.md) says what they are and what to check. A second main track is still missing.
 
 ## Done
 - The card is imaged and its software read: [cf-card-findings.md](cf-card-findings.md). The image is kept twice,
@@ -30,6 +35,8 @@ never been powered by us.
 2. With 24 V on the power board alone, read `J29 +`, `+3.3VSUSC`, `+12VSUSC`, `VSYS` and `+12V`
    ([first-power.md](first-power.md)).
 3. Work out how the CPU board is powered before trying to boot it from the working card.
+4. Independent of the above: try the new track and flippers for fit, and weigh and measure them
+   ([parts-received.md](../parts/parts-received.md)).
 
 ## Next: software, no hardware needed
 1. **Emulate the motor electronics** (the owner asked for this on 2026-12-24). The card's control program now runs in
@@ -86,7 +93,7 @@ release): a rectangle 238.89 mm across by 57.15 mm along, 10-32 threads, with th
 the other. That is for their replacement chassis; the guide says PackBot payload tubs fit its bays, apart from the
 connectors. **Measure ours before making anything.** The guide's connectors and pinout are not the original ones.
 
-First results from the model of the robot (with tracks and flippers, which ours lacks; mast weights are guesses):
+First results from the model of the robot (with tracks and flippers, which ours did not have then; mast weights are guesses):
 - What decides the climb onto a first step is weight forward and low. A mast at the rear of the deck fails it upright,
   even with a 1.2 kg head, but manages it folded forward.
 - A camera about 40 to 55 cm above the rear of the deck shows most of the chassis and the floor ahead if its view is about
