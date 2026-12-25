@@ -105,8 +105,13 @@ At 26 cm behind the middle, 1.3 kg gets up nose first only at 0.8 m/s, on moment
 flippers down while driving backwards so that the robot walks up the riser, then bring them flat once the tail is on the step.
 In the model this climbs at all three speeds with 1.3, 1.6 and 2.56 kg, 46 cm up and 26 cm behind the middle, leaning at most
 about 33 degrees. Leaving the flippers down also works in many cases, but it can get stuck at 0.15 m/s. So the head need not
-move forward for stairs if the robot backs up them. The model's flippers go exactly where they are told; whether the real ones
-can lift the robot like this is not known.
+move forward for stairs if the robot backs up them. The model's flippers go exactly where they are told.
+
+**The flipper motor looks strong enough for this, on paper.** One RE 25 turns both flippers through 811:1 (73002/90 in the
+motion code). At the code's limit of 5.5 A that is 72 Nm without losses, about 36 to 50 Nm if the gearing passes on 50 to 70%
+(a guess). In the model the climb asks for peaks of 16 to 32 Nm, for less than a second, and under 10 Nm averaged over 10 s; the motor's
+catalogue rating allows 10 to 13 Nm for ever, with the same losses. Pushing against the riser is not in these figures, nor is
+the strength of the gears, shaft and any slipping clutch, which nobody has checked. First try on the real robot: one low step.
 
 With the head over the middle, a 120-degree camera still shows both flippers and the floor ahead, but about half of
 the deck instead of nine tenths; the part it loses is at the rear. Tracks never slip in the model.
