@@ -78,6 +78,15 @@ First results from the model of the robot (with tracks and flippers, which ours 
 - A camera about 40 to 55 cm above the rear of the deck shows most of the chassis and the floor ahead if its view is about
   120 degrees wide. A 48-degree view shows a fifth of the chassis at best. So a wide driving camera matters more than height.
 
+The model now treats the head as one weight with a camera, floating over the robot, so what holds it up can be decided
+later. Highest it could be and still climb and back down 17 cm stairs in the model, by where it is along the robot
+(tried at 15, 30, 46 and 60 cm above the deck, at one speed):
+
+| Head, with whatever holds it up | 26 cm behind the middle | over the middle | 26 cm ahead |
+|---|---|---|---|
+| 1.3 kg | 30 cm | 60 cm or more | 60 cm or more |
+| 2.56 kg (said of the original head) | not at 15 cm | 15 cm | 46 cm |
+
 ## Bench kit
 Hanmatek HM305 bench supply, Excel XL830L multimeter with one pair of clip leads, jumper wires (male to female and
 male to male), a USB CompactFlash reader and a TRENDnet TU-S9 USB serial adapter.
