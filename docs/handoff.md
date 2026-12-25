@@ -113,6 +113,25 @@ motion code). At the code's limit of 5.5 A that is 72 Nm without losses, about 3
 catalogue rating allows 10 to 13 Nm for ever, with the same losses. Pushing against the riser is not in these figures, nor is
 the strength of the gears, shaft and any slipping clutch, which nobody has checked. First try on the real robot: one low step.
 
+A photo in Wikipedia's PackBot article (pointed out by the owner, 2026-12-24) shows one without arm or head standing upright on its
+flipper end, flippers out as a foot. If it got up there by itself, the flippers lifted the whole body about their axle: about
+31 Nm with this model's weights (11.7 kg, 27 cm from the axle), as much as the climb's worst peaks. The photo does not show how
+it got there, and standing balanced takes much less.
+
+**The model now has an arm to the head:** one straight tube, shoulder at the rear of the deck, pan and tilt in the head, as on the
+Explorer. To try, not decided: tube 37 cm (head 46 cm over the deck), 0.25 kg; shoulder motor and bracket 1 kg at the foot (both
+weights are guesses). The shoulder holds 5.8 Nm with a 1.3 kg head and the arm level. The 17 cm stairs at 0.15, 0.3 and 0.8 m/s:
+
+| Arm | 1.3 kg head, up nose first | 2.56 kg head, up nose first |
+|---|---|---|
+| Upright | falls | falls |
+| 45 degrees forward | not at 0.15 m/s | only at 0.8 m/s |
+| 60 degrees forward | climbs | only at 0.8 m/s |
+| Folded flat, forward or back | climbs | climbs |
+
+Up tail first, with the flippers as above, works at every arm angle tried and both weights. Down works too, except tail first with
+2.56 kg and the arm upright or only 30 degrees forward.
+
 With the head over the middle, a 120-degree camera still shows both flippers and the floor ahead, but about half of
 the deck instead of nine tenths; the part it loses is at the rear. Tracks never slip in the model.
 
