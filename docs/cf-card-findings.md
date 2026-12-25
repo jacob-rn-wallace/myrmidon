@@ -48,6 +48,9 @@ take shaft and mounting sizes from the real ones.
 | Size without shafts, catalogue | 40 x 71 mm | 25 x 54.5 mm | 16 x 43.5 mm |
 | Weight, catalogue, bare motor | 480 g | 130 g | 40 g |
 
+One of our drive motors, measured by the owner (2026-12-24), is 40 mm across with a body about 68.6 mm long. That fits the
+RE 40: the catalogue's 71 mm includes a narrower step at the back, and its drawing, scaled, gives 68.6 mm without it.
+
 Catalogue: [RE 40](https://www.maxongroup.com/medias/sys_master/root/9398013394974/Cataloge-Page-EN-163.pdf) and
 [RE 16](https://www.maxongroup.com/medias/sys_master/root/9398012805150/Cataloge-Page-EN-155.pdf) pages of 2025;
 RE 25 on page 136 of the [2020 catalogue](https://people.ece.ubc.ca/leos/pdf/datasheets/Maxon/MaxonCat.pdf).
