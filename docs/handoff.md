@@ -1,4 +1,4 @@
-# Handoff: where the work stands (2026-12-24)
+# Handoff: where the work stands (2026-12-25)
 
 ## Starting a session
 This file is the status of the whole project. Work that cannot be public is in the private repository
@@ -41,11 +41,22 @@ never been powered by us.
 2. Our client can now also send brake, light and camera settings and move the arm joints and flipper, and receive both
    camera pictures. All of it is tested in the virtual machine only, the pictures with made-up cameras.
 3. A control window for the client, used with a gamepad: driving, flippers, brake and both pictures work in the virtual
-   machine. So do turning the camera and moving the arm. Still to do: the
+   machine. So do turning the camera and moving the arm. For our own head on its tube, one button turns the head round and
+   then drives the way it looks, and two swing the arm while the camera keeps its angle to the horizon. The arm stops 5 degrees
+   before lying flat: at 2 degrees the head came within 1 mm of the deck in the model. Still to do: the
    gripper, and moving camera or gripper in straight lines. The window can also show a network camera of our own, tried
    with a made-up one.
 4. A first model of the robot (sizes, arm lengths, weights; partly guesses) that drives, tilts, climbs and tips over in a
    simple made-up scene, which the pretend cameras show. Its guesses, above all weights, need measuring on the real robot.
+   It can also load another place from a folder. One has been made, a London street modelled by hand; it stays on the owner's Mac,
+   because photographs and TV pictures that are not ours were used to measure it. Work on it is paused (2026-12-25).
+   **Next to try: driving there** with the whole virtual robot, which nobody has done.
+
+**Joint angles after switching on** (found 2026-12-25 in the card's motion code and the virtual machine): the original sensors are
+coarse, 5.6 degrees to a step for the arm joints and 2.8 for the flippers. Until a joint has moved a few steps, the angle the
+program reports can be wrong by up to one step. Expect that on the real robot, if its original sensors are used. The flipper angle also
+needs the calibration values stored in the robot itself, which are not on the card. Until this date our own window always showed the flippers near
+-87 degrees and the arm about 3 degrees off, because of mistakes in the pretend boards; both are corrected.
 
 Answered on 2026-12-24, in the virtual machine only: when the link is lost, the control program stops the wheels and
 then sets the brakes by itself. Details are held privately until reviewed.
