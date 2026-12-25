@@ -30,7 +30,27 @@ it and sends it drive commands that it accepts. The setup and the interface note
 | Turret, shoulder, elbows | RE025 18V |
 | Gripper, "TLIP" | RE016 24V |
 
-These look like Maxon RE part numbers (inference). The arm joints apply only to a unit with an arm.
+The arm joints apply only to a unit with an arm.
+
+These are Maxon RE motors. The electrical and heat figures in the same code fit one standard catalogue winding each
+(compared 2026-12-24). The motors fitted may be custom versions of these, with other shafts, leads or connectors, so
+take shaft and mounting sizes from the real ones.
+
+| | Tracks | Flipper, turret, shoulder, elbows | Gripper, "TLIP" |
+|---|---|---|---|
+| Closest standard motor | RE 40, 148867, 24 V, 150 W | RE 25, 118751, 18 V, 20 W | RE 16, 118733 or 118718, 24 V, 4.5 W |
+| Resistance, ohm: code / catalogue | 0.316 / 0.299 | 1.33 / 1.33 | 11.2 / 10.7 |
+| Torque constant, mNm/A | 30.2 / 30.2 | 16.1 / 16.3 | 16.2 / 16.2 |
+| Heat resistance, winding to housing, K/W | 1.90 / 1.9 | 3.1 / 3.1 | 8.5 / 8.5 |
+| Highest winding temperature, C | 155 / 155 | 125 / 125 | 85 / 85 |
+| Continuous torque, catalogue | 177 mNm | 22.9 mNm | 4.5 mNm |
+| Continuous current, catalogue | 6 A | 1.46 A | 0.30 A |
+| Size without shafts, catalogue | 40 x 71 mm | 25 x 54.5 mm | 16 x 43.5 mm |
+| Weight, catalogue, bare motor | 480 g | 130 g | 40 g |
+
+Catalogue: [RE 40](https://www.maxongroup.com/medias/sys_master/root/9398013394974/Cataloge-Page-EN-163.pdf) and
+[RE 16](https://www.maxongroup.com/medias/sys_master/root/9398012805150/Cataloge-Page-EN-155.pdf) pages of 2025;
+RE 25 on page 136 of the [2020 catalogue](https://people.ece.ubc.ca/leos/pdf/datasheets/Maxon/MaxonCat.pdf).
 
 ## Power-on, as read from the scripts
 This covers the Tcl code only, not the compiled programs under it.
