@@ -23,6 +23,8 @@ never been powered by us.
 - Both side panels are mapped, pin to pin. Results are held privately until reviewed.
 
 ## Next: hardware, in rough order
+0. For the sensor head: map the ports on the payload board (paused 2026-12-24, nothing measured yet; instructions are held
+   privately). Nothing goes into those ports before that.
 1. Find which side panel connector the rear stack board plugs into, then where the power button's two black wires
    arrive on the power board. Beep them against ground, `PWRON` and `J29 +`, with no power applied.
 2. With 24 V on the power board alone, read `J29 +`, `+3.3VSUSC`, `+12VSUSC`, `VSYS` and `+12V`
@@ -40,7 +42,8 @@ never been powered by us.
    camera pictures. All of it is tested in the virtual machine only, the pictures with made-up cameras.
 3. A control window for the client, used with a gamepad: driving, flippers, brake and both pictures work in the virtual
    machine. So do turning the camera and moving the arm. Still to do: the
-   gripper, and moving camera or gripper in straight lines.
+   gripper, and moving camera or gripper in straight lines. The window can also show a network camera of our own, tried
+   with a made-up one.
 4. A first model of the robot (sizes, arm lengths, weights; partly guesses) that drives, tilts, climbs and tips over in a
    simple made-up scene, which the pretend cameras show. Its guesses, above all weights, need measuring on the real robot.
 
