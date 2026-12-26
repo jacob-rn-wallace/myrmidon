@@ -71,7 +71,7 @@ Work completed to date:
 - The card's control program run in a virtual machine, with a client of our own talking to it
 - First electrical measurements, and a first bench power-up of the power board alone ([notes](docs/first-power.md))
 
-Where things stand and what comes next: [docs/handoff.md](docs/handoff.md).
+Where things stand and what comes next: [docs/handoff.md](docs/handoff.md). Long-term plan: [docs/roadmap.md](docs/roadmap.md).
 
 Active priorities:
 
@@ -79,6 +79,7 @@ Active priorities:
   the fallback
 - Document the BB-2590 battery interface and design a civilian power alternative
 - Begin electrical documentation of the chassis and drive system
+- Make replacement main tracks ([plan](parts/track-plan.md))
 
 ---
 

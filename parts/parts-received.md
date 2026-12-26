@@ -24,7 +24,7 @@ PackBot model the parts came from. `066R1` on the labels is iRobot's US governme
 2. Flippers: compare the hub on the back with the robot's flipper axle. Are all three the same, or are there left and right ones?
 3. Weigh and measure a flipper and the track, to replace guesses in the model of the robot.
 4. Photograph the flipper backs, the robot's flipper axle, both sides of the pads and strips, and any markings on the block.
-5. If they fit, one more main track is needed.
+5. If they fit, one more main track is needed: [track-plan.md](track-plan.md).
 
 ## Sources
 1. iRobot, "PackBot Accessories" (2009), page 6 as shown at https://www.manualslib.com/manual/514722/Irobot-Packbot.html?page=6

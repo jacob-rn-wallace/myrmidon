@@ -15,7 +15,8 @@ away. The robot's software has never been run on the robot by us (only in a virt
 never been powered by us.
 
 One main track, three flippers and some smaller parts arrived on 2026-12-25. Whether they fit is not known:
-[parts-received.md](../parts/parts-received.md) says what they are and what to check. A second main track is still missing.
+[parts-received.md](../parts/parts-received.md) says what they are and what to check. A second main track is still missing;
+the plan is to make a pair ([track-plan.md](../parts/track-plan.md)). The order of the big steps is in [roadmap.md](roadmap.md).
 
 ## Done
 - The card is imaged and its software read: [cf-card-findings.md](cf-card-findings.md). The image is kept twice,
